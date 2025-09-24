@@ -1,9 +1,9 @@
 import { connect, set } from 'mongoose';
-import { NODE_ENV, DB_HOST, DB_PORT, DB_DATABASE } from '@config';
+import { NODE_ENV, DB_HOST, DB_PORT, DB_DATABASE, DB_CONNECTION } from '@config';
 
 export const dbConnection = async () => {
   const dbConfig = {
-    url: `mongodb://${DB_HOST}:${DB_PORT}/${DB_DATABASE}`,
+    url: DB_CONNECTION,
     options: {
       useNewUrlParser: true,
       useUnifiedTopology: true
